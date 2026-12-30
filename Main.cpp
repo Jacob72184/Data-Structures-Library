@@ -2,6 +2,7 @@
 #include "header.h"
 #include "DoublyLinkedList.h"
 #include "LinkedList.h"
+#include "heap.h"
 
 #include "Queue.h"
 #include "Stack.h"
@@ -10,17 +11,18 @@ void LL_menu();
 void DLL_menu();
 void S_menu();
 void Q_menu();
-int main(){
-
+void H_menu();
+int main() {
     int choice = 0;
 
-    while (choice != 5) {
+    while (choice != 6) {
         cout << "\n--- Data Structures Main Menu ---\n";
         cout << "1. Singly Linked List\n";
         cout << "2. Doubly Linked List\n";
         cout << "3. Queue\n";
         cout << "4. Stack\n";
-        cout << "5. Exit\n";
+        cout << "5. Heap\n";
+        cout << "6. Exit\n";
         cout << "Enter your choice: ";
         cin >> choice;
 
@@ -38,16 +40,20 @@ int main(){
                 S_menu();
                 break;
             case 5:
+                H_menu();
+                break;
+            case 6:
                 cout << "Exiting program. Goodbye!" << endl;
                 break;
             default:
-                cout << "Invalid choice. Please enter a number between 1 and 5." << endl;
+                cout << "Invalid choice. Please enter a number between 1 and 6." << endl;
                 break;
         }
     }
 
     return 0;
 }
+
 
 void LL_menu(){
 LinkedList list;
@@ -210,3 +216,112 @@ void S_menu(){
 }
 
 
+MultiValue readMultiValue() {
+    int typeChoice = 0;
+    cout << "Select data type:\n1. Integer\n2. Double\n3. Character\n4. String" << endl;
+    cin >> typeChoice;
+
+    if (typeChoice == 1) {
+        int val;
+        cout << "Enter integer value: ";
+        cin >> val;
+        return val;
+    } 
+    else if (typeChoice == 2) {
+        double val;
+        cout << "Enter decimal value: ";
+        cin >> val;
+        return val;
+    } 
+    else if (typeChoice == 3) {
+        char val;
+        cout << "Enter character value: ";
+        cin >> val;
+        return val;
+    } 
+    else {
+        string val;
+        cout << "Enter string value: ";
+        std::getline(cin >> ws, val);
+        return val;
+    }
+}
+
+void H_menu() {
+    int heapType = 0;
+    cout << "Select Heap Type:\n1. Min-Heap\n2. Max-Heap\n3. Exit" << endl;
+    cin >> heapType;
+
+    if (heapType == 3) {
+        cout << "Exiting heap menu" << endl;
+        return;
+    }
+
+    if (heapType != 1 && heapType != 2) {
+        cout << "Invalid heap type. Returning to main menu." << endl;
+        return;
+    }
+
+    int cap = 0;
+    cout << "Enter the capacity of the heap: " << endl;
+    cin >> cap;
+
+    if (heapType == 1) {
+        MinHeap minHeap(cap);
+        int choice = 0;
+
+        while (choice != 4) {
+            cout << "1. Insert element\n2. Delete min element\n3. Display\n4. Exit" << endl;
+            cin >> choice;
+
+            if (choice == 1) {
+                MultiValue data = readMultiValue();
+                minHeap.insert(data);
+            } 
+            else if (choice == 2) {
+                MultiValue removed = minHeap.delete_node();
+                std::visit([](const auto& val) {
+                    cout << "Removed element: " << val << endl;
+                }, removed);
+            } 
+            else if (choice == 3) {
+                minHeap.display();
+            } 
+            else if (choice == 4) {
+                cout << "Exiting Min-Heap menu" << endl;
+            } 
+            else {
+                cout << "Enter a valid choice (integer (1-4))" << endl;
+            }
+        }
+    } 
+    else {
+        MaxHeap maxHeap(cap);
+        int choice = 0;
+
+        while (choice != 4) {
+            cout << "1. Insert element\n2. Delete max element\n3. Display\n4. Exit" << endl;
+            cin >> choice;
+
+            if (choice == 1) {
+                MultiValue data = readMultiValue();
+                maxHeap.insert(data);
+            } 
+            else if (choice == 2) {
+                MultiValue removed = maxHeap.delete_node();
+                std::visit([](const auto& val) {
+                    cout << "Removed element: " << val << endl;
+                }, removed);
+            } 
+            else if (choice == 3) {
+                maxHeap.display();
+            } 
+            else if (choice == 4) {
+                cout << "Exiting Max-Heap menu" << endl;
+            } 
+            else {
+                cout << "Enter a valid choice (integer (1-4))" << endl;
+            }
+        }
+    }
+}

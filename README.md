@@ -9,9 +9,16 @@ A menu-driven console program that implements core data structures by hand, with
 | Singly linked list | Insert at beginning, end or position; delete from beginning, end or position; display |
 | Doubly linked list | Insert at beginning, end or position; display |
 | Queue (array-based) | Enqueue, dequeue, display |
+| Min-heap and max-heap (array-based) | Insert, delete the root (min or max), display |
 | Stack (linked) | Push, pop, peek, display, evaluate postfix, convert infix to postfix |
 
-Values are stored as `std::variant<int, double, std::string, char>` (`MultiValue`). The menus currently accept integers only.
+Values are stored as `std::variant<int, double, std::string, char>` (`MultiValue`). The heap menu accepts all four types; the other menus accept integers only.
+
+## Heaps
+
+A heap is a complete binary tree stored in an array. In a min-heap each parent is no larger than its children, so the smallest value is at the root. A max-heap is the reverse. For an element at index `i`, the parent is at `(i-1)/2` and the children are at `2i+1` and `2i+2`. Insert and delete take O(log n) time, which makes heaps a natural base for priority queues.
+
+The capacity is fixed when the heap is created.
 
 ## Mini calculator
 
@@ -91,34 +98,25 @@ LinkedList.h          Singly linked list
 DoublyLinkedList.h    Doubly linked list
 Queue.h               Queue
 Stack.h               Stack and expression calculator
+heap.h                Min-heap and max-heap
 ```
 
 ## Known issues
 
-**Calculator**
+Infix-to-postfix conversion:
+
 - Precedence can be wrong: `1-2*3+4` gives `-9` instead of `-1`.
-- Spaces in infix input can change the result.
-- Unmatched `)` crashes the program.
-- "Convert infix" shares the menu's stack, so it can crash if you pushed values first.
-- A stray debug message (`true`) can appear during conversion.
-
-**Data structures**
-- Queue: `front` does not wrap around, and an emptied queue is not detected. Displaying a never-used queue reads out of bounds.
-- Linked lists: inserting at position 1 of a non-empty list is broken.
-- Singly linked list: deleting position 1, or deleting the end of a one-item list, is broken.
-- Doubly linked list: deletion methods don't fully update `prev` and the tail, and are not in the menu yet.
-- Stack: peek prints nothing and crashes when empty.
-
-**General**
-- Non-numeric input at a menu can cause an endless loop.
-- Memory is not fully freed.
+- Spaces in the input can change the result.
+- An unmatched `)` crashes the program.
+- Converting after pushing values onto the menu's stack can crash it.
+- A stray debug message (`true`) can appear.
 
 ## Roadmap
 
 - [ ] Fix the issues above
 - [ ] Multi-digit and decimal numbers
-- [ ] Add destructors
-- [ ] Add trees, hash tables, heaps and graphs
+- [ ] Add destructors to the remaining classes
+- [ ] Add trees, hash tables and graphs
 
 ## Author
 
